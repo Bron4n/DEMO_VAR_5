@@ -1,0 +1,179 @@
+-- Роли
+INSERT INTO roles (name) VALUES
+('client'),
+('manager'),
+('admin');
+
+-- Пользователи
+INSERT INTO users (full_name, login, password, role_id) VALUES
+('Иван Петров', 'client', '123', 1),
+('Мария Смирнова', 'manager', '123', 2),
+('Админ Системы', 'admin', '123', 3);
+
+-- Категории
+INSERT INTO categories (name) VALUES
+('Столы'),
+('Стулья'),
+('Шкафы');
+
+-- Поставщики
+INSERT INTO suppliers (name) VALUES
+('МебельТорг'),
+('ДомМебель'),
+('WoodStyle');
+
+-- Товары
+INSERT INTO products (
+    name,
+    category_id,
+    description,
+    manufacturer,
+    supplier_id,
+    price,
+    discount,
+    quantity,
+    unit,
+    image_path
+) VALUES
+
+(
+    'Компьютерный стол',
+    1,
+    'Удобный стол для работы',
+    'IKEA',
+    1,
+    15000,
+    10,
+    5,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Обеденный стол',
+    1,
+    'Стол для кухни',
+    'WoodStyle',
+    2,
+    22000,
+    15,
+    2,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Журнальный столик',
+    1,
+    'Небольшой столик',
+    'MebelHome',
+    3,
+    8000,
+    5,
+    7,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Офисный стул',
+    2,
+    'Стул для офиса',
+    'ChairPro',
+    1,
+    12000,
+    20,
+    10,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Кухонный стул',
+    2,
+    'Деревянный стул',
+    'WoodStyle',
+    2,
+    5000,
+    0,
+    15,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Барный стул',
+    2,
+    'Высокий стул',
+    'LoftMebel',
+    3,
+    9500,
+    10,
+    4,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Шкаф-купе',
+    3,
+    'Большой шкаф',
+    'IKEA',
+    1,
+    45000,
+    25,
+    1,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Книжный шкаф',
+    3,
+    'Шкаф для книг',
+    'ДомМебель',
+    2,
+    18000,
+    0,
+    6,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Тумба',
+    3,
+    'Прикроватная тумба',
+    'WoodStyle',
+    3,
+    7000,
+    5,
+    8,
+    'шт',
+    'resources/picture.png'
+),
+
+(
+    'Комод',
+    3,
+    'Комод для одежды',
+    'MebelHome',
+    1,
+    16000,
+    12,
+    0,
+    'шт',
+    'resources/picture.png'
+);
+
+-- Заказы
+INSERT INTO orders (user_id, order_date) VALUES
+(1, '2026-05-18'),
+(2, '2026-05-17'),
+(1, '2026-05-16');
+
+-- Состав заказов
+INSERT INTO order_items (order_id, product_id, quantity) VALUES
+(1, 1, 1),
+(1, 4, 2),
+(2, 7, 1);
